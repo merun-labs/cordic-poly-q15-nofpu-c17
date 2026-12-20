@@ -1,0 +1,10 @@
+=== ISA GATE v1.2 AUDIT: cordic_q15_tu_gcc.asm ===
+Function                       |  Ins | Bytes | FP | FMA | DIV | CHK | ABI | EVEX | Gate
+cordic16_sincos_q15            |   83 |   313 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+poly5_sin_q15                  |   32 |   121 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+poly5_sincos_q15               |   13 |    49 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+poly7_sin_q15                  |   33 |   131 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+poly7_sincos_q15               |   13 |    49 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+lut_sin_q15                    |   34 |   105 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+lut_sincos_q15                 |   12 |    48 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+ISA_GATE_SUMMARY file=cordic_q15_tu_gcc.asm funcs=7 pass=7 block=0 elapsed_ms=0.47

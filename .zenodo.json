@@ -1,0 +1,26 @@
+{
+  "title": "cordic-poly-q15-nofpu-c17: Zero-FP Q1.15 CORDIC, Chebyshev Polynomial, and LUT Trigonometry with Z3 Proofs and Dual-Silicon ABBA Benchmarks (ZND-14)",
+  "upload_type": "software",
+  "description": "Reproducible ISO C17 and Z3 5.5.0 formal verification artifact accompanying ZND-14 ('CORDIC vs. Integer Q1.15 Polynomials and LUTs Without an FPU: Exhaustive 65,536-Angle Verification, Z3 Non-Overflow Proofs, Footprint, and Dual-Silicon ABBA Latency'). Exhaustively verifies all 65,536 discrete 16-bit phase inputs across branchless 16-stage CORDIC, Degree-5 and Degree-7 Chebyshev-economized Horner polynomials, and a 514 B quarter-wave LUT (<= 1 ULP, 93.35-95.53 dB SQNR, 0 symmetry violations), proves non-overflow via six Z3 5.5.0 theorems (2 SAT + 4 UNSAT), certifies 8/8 strict PASS (0 FP/FMA/DIV/CHK/ABI/EVEX) via ISA Gate v1.2 on MSVC 19.50 and GCC 15.2.0, and maps the exact accuracy-footprint-latency Pareto frontier on AMD Zen 2 and Intel Arrow Lake.",
+  "creators": [
+    {
+      "name": "Morbeck, R.",
+      "affiliation": "Merun Labs, Brasília, DF, Brazil",
+      "orcid": "0009-0009-8291-4263"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "CORDIC",
+    "fixed-point Q1.15",
+    "Chebyshev polynomial",
+    "lookup table",
+    "zero floating-point",
+    "Z3 SMT",
+    "ISO C17",
+    "ISA gate",
+    "ABBA benchmarking"
+  ],
+  "version": "1.0.0",
+  "access_right": "open"
+}

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "cordic-poly-q15-nofpu-c17: Zero-FP Q1.15 CORDIC, Chebyshev Polynomial, and LUT Trigonometry with Z3 Proofs and Dual-Silicon ABBA Benchmarks (ZND-14)"
+message: "If you use this software or formal verification artifact, please cite it using these metadata."
+type: software
+authors:
+  - family-names: "Morbeck"
+    given-names: "R."
+    orcid: "https://orcid.org/0009-0009-8291-4263"
+    affiliation: "Merun Labs, Brasília, DF, Brazil"
+version: "1.0.0"
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/merun-labs/cordic-poly-q15-nofpu-c17"
+keywords:
+  - CORDIC
+  - fixed-point Q1.15
+  - Chebyshev polynomial
+  - minimax approximation
+  - zero floating-point
+  - Z3 formal verification
+  - ISO C17
+  - ISA gate
+  - ABBA benchmarking
