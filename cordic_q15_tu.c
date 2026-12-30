@@ -10,6 +10,17 @@
 
 #define Q15_MAX_VAL 32767
 
+/* Strict ISO C17 arithmetic right-shift without signed-negative >> (§6.5.7 p5) */
+static inline int32_t ashr32(int32_t v, int s) {
+    uint32_t u = (uint32_t)v;
+    return (v >= 0) ? (int32_t)(u >> s) : (int32_t)(~((~u) >> s));
+}
+
+static inline int64_t ashr64(int64_t v, int s) {
+    uint64_t u = (uint64_t)v;
+    return (v >= 0) ? (int64_t)(u >> s) : (int64_t)(~((~u) >> s));
+}
+
 static int32_t fold_quadrant_sin(uint16_t theta, int *out_neg) {
     uint32_t q = (uint32_t)(theta >> 14) & 3u;
     int32_t rem = (int32_t)(theta & 0x3FFFu);
@@ -34,8 +45,8 @@ void cordic16_sincos_q15(uint16_t theta, int16_t *out_sin, int16_t *out_cos) {
         int32_t y = 0;
         int i;
         for (i = 0; i < 16; ++i) {
-            int32_t dx = x >> i;
-            int32_t dy = y >> i;
+            int32_t dx = ashr32(x, i);
+            int32_t dy = ashr32(y, i);
             /* Branchless sign mask: 0 if z >= 0, -1 if z < 0 (ISO C17 safe) */
             int32_t m = -(int32_t)((uint32_t)z >> 31);
             int32_t s_dx = (dx ^ m) - m;
@@ -45,8 +56,8 @@ void cordic16_sincos_q15(uint16_t theta, int16_t *out_sin, int16_t *out_cos) {
             y += s_dx;
             z -= s_at;
         }
-        cx = (x + 8192) >> 14;
-        sy = (y + 8192) >> 14;
+        cx = ashr32(x + 8192, 14);
+        sy = ashr32(y + 8192, 14);
         if (cx > Q15_MAX_VAL) cx = Q15_MAX_VAL;
         if (cx < -Q15_MAX_VAL) cx = -Q15_MAX_VAL;
         if (sy > Q15_MAX_VAL) sy = Q15_MAX_VAL;
@@ -65,9 +76,9 @@ int16_t poly5_sin_q15(uint16_t theta) {
     int64_t acc = POLY5_C5;
     int64_t res;
 
-    acc = POLY5_C3 + ((acc * u2) >> 14);
-    acc = POLY5_C1 + ((acc * u2) >> 14);
-    res = (acc * t + (1LL << 27)) >> 28;
+    acc = POLY5_C3 + ashr64(acc * u2, 14);
+    acc = POLY5_C1 + ashr64(acc * u2, 14);
+    res = ashr64(acc * t + (1LL << 27), 28);
     if (res > Q15_MAX_VAL) res = Q15_MAX_VAL;
     return (int16_t)(neg ? -res : res);
 }
@@ -84,10 +95,10 @@ int16_t poly7_sin_q15(uint16_t theta) {
     int64_t acc = POLY7_C7;
     int64_t res;
 
-    acc = POLY7_C5 + ((acc * u2) >> 14);
-    acc = POLY7_C3 + ((acc * u2) >> 14);
-    acc = POLY7_C1 + ((acc * u2) >> 14);
-    res = (acc * t + (1LL << 27)) >> 28;
+    acc = POLY7_C5 + ashr64(acc * u2, 14);
+    acc = POLY7_C3 + ashr64(acc * u2, 14);
+    acc = POLY7_C1 + ashr64(acc * u2, 14);
+    res = ashr64(acc * t + (1LL << 27), 28);
     if (res > Q15_MAX_VAL) res = Q15_MAX_VAL;
     return (int16_t)(neg ? -res : res);
 }
@@ -109,7 +120,7 @@ int16_t lut_sin_q15(uint16_t theta) {
         int32_t frac = t & 63;
         int32_t y0 = (int32_t)Q15_SIN_LUT[idx];
         int32_t y1 = (int32_t)Q15_SIN_LUT[idx + 1u];
-        res = y0 + (((y1 - y0) * frac + 32) >> 6);
+        res = y0 + ashr32((y1 - y0) * frac + 32, 6);
     }
     return (int16_t)(neg ? -res : res);
 }
